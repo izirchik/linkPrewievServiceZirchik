@@ -1,0 +1,521 @@
+@import url("https://fonts.googleapis.com/css?family=Sacramento&display=swap");
+@import url("https://dl.dropbox.com/scl/fi/ot7b0a2eps6pb4bqb0xnv/rus.css?rlkey=e7pxtdgokbwqury44f1afrxzj");
+@import url("https://dl.dropboxusercontent.com/s/krscq6e251qtuglbi0js5/AllowScriptMessageStyle.css?rlkey=ry4nyaezqpba76e1dc4bkhqm4");
+@import url("https://dl.dropboxusercontent.com/s/7263k9qafg9i8561a9pc5/tvch.css?rlkey=iy9pjjqoeja1osynyyxfcku81");
+@import url("https://dl.dropboxusercontent.com/s/rcwqokobqs8yb58d040pi/plus-icons.css?rlkey=p8qiq4m1q97hla4clzt7q6etu&st=v5rcaspv");
+
+#chatwrap > div.profile-box:after{background-image: url(https://dl.dropbox.com/s/4qxcid98ggrwdzu/ViT7i6Y.png) !important}
+.channel-emote {max-height: 110px}
+.mod .tbot img {max-height: 110px !important}
+
+/* кастомизация кнопок */
+#newpollbtn {background: url('https://i.imgur.com/CeKvM6X.png') no-repeat;width: 40px;height: 40px;text-indent: -9999px;outline: none; border: none}
+#emotelistbtn {background: url('https://i.imgur.com/TzzAk5A.png') no-repeat;width: 40px;height: 40px;text-indent: -9999px;outline: none; border: none}
+
+#cleanlist-btn.btn.btn-sm.btn-default {background: url('https://i.imgur.com/TU4XVAJ.png') no-repeat;width: 40px;height: 40px;text-indent: -9999px;outline: none; border-radius: 40px;background-color: #2e86a5;background-position-x: center;margin-bottom: 10px}
+#snow-btn.btn.btn-sm.btn-default {background: url('https://i.imgur.com/Jvyvfpy.png') no-repeat;width: 40px;height: 50px;text-indent: -9999px;outline: none; border: none}
+#snow-btn.btn.btn-sm.btn-default.btn-success {background: url('https://i.imgur.com/W5YghHb.png') no-repeat;width: 40px;
+    height: 50px;text-indent: -9999px;outline: none; border: none}
+#allow-skip-timer {
+    background: url(https://i.imgur.com/kgznssm.png) no-repeat;
+    background-size: contain;
+    width: 33px;
+    height: 50px;
+    text-indent: -9999px;
+    outline: none;
+    border: none;
+}
+
+/* подсказки для кнопок */
+#snow-btn:hover::after,#emotelistbtn:hover::after,#allow-skip-timer:hover::after, #newpollbtn:hover::after{content: 'Создать опрос';
+position: absolute;left: 20px; top: 30px;z-index: 11;background: rgba(255,255,230,0.6);font-family: Arial, sans-serif;color:black;font-size: 11px;padding: 2px 2px;border: 1px solid #333; color: black;width: 100px !important;text-indent: 0px;outline: none}
+#allow-skip-timer:hover::after{content: 'Установить таймер на разрешение пропуска видео';width: 300px !important;}
+#emotelistbtn:hover::after{content: 'Смайлы';width: 50px !important;left: 60px;}
+#snow-btn.btn.btn-sm.btn-default:hover::after {content: 'Отключить снежинки';width: 150px !important;left: 40px;}
+#snow-btn.btn.btn-sm.btn-default.btn-success:hover::after {content: 'Включить снежинки';width: 150px !important;left: 40px;}
+#emotelistbtn:hover::after{content: 'Смайлы';width: 50px !important;left: 60px;}
+/* конец */
+
+/* мобильный вид */
+@media (max-width: 768px){
+#userlist, #messagebuffer{height: 50vh !important;}
+#usercount.pointer{left: 33%;top: 15px;}
+#emoteslist{max-height: 200px;overflow-x: auto;padding: 0px;}
+.chat-picture{max-height: 100px !important;max-width:80vw !important}
+#motd img{max-height: 140px !important;max-width:80vw !important}
+#chatheader{height: 40px !important;padding-top: 10px;padding-left: 0px;}
+#chatheader .label {margin-left: 0px !important;height: 56% !important;padding: 10px 5px 20px 5px;margin: -7px 5px 0px 0px;border: black 1px solid;background-color: #ffffff14;}
+.label {font-size: 85%;}
+.queue_active{border: 1px solid #333;}
+
+}
+@media (max-width: 992px){
+#chatwrap, #videowrap, #rightcontrols, #leftcontrols, #leftpane, #rightpane {width: 100% !important}
+#chat-panel {top: 40px !important}
+#pictures-body-panel {height: 100% !important;min-height:200px;}
+#videowrap-header{display: none}
+.profile-box.linewrap{display: none !important}
+#userlist > div.userlist_item > div.user-dropdown > strong {font-size: 20px}
+}
+/* конец */
+#pollwrap > div.well.poll-menu > button.btn.btn-sm.btn-default,
+#pollwrap > div.well.poll-menu > button.btn.btn-default.btn-block{background-color: rgba(76, 175, 80, 0.35);}#pollwrap > div.well.poll-menu > button.btn.btn-sm.btn-default:hover,
+#pollwrap > div.well.poll-menu > button.btn.btn-default.btn-block:hover{background-color: rgba(76, 175, 80, 0.55);}
+#nav-collapsible > ul > li:nth-child(5){display:none}
+
+#newmessages-indicator {
+    width: 98%;
+}
+#newmessages-indicator-bghack > span:nth-child(2),#newmessages-indicator-bghack > span:nth-child(3){display:none}
+#newmessages-indicator-bghack {
+    width: 32px;
+    height: 32px;
+    float: right;
+    background: rgb(138 130 126 / 43%);
+    border-radius: 50%;
+    font-size: 1.10em;
+    bottom: 2px;
+    line-height: 2.4em;
+}
+#newmessages-indicator span:last-child {
+    position: relative;
+    left: 1px;
+    margin: 0;
+    opacity: 0.8;
+    transition: opacity 0.5s ease-out;
+}
+#newmessages-indicator .glyphicon {
+    margin-left: 9px;}
+	
+#pollwrap  .btn-danger{margin-right:10px}
+#movieInfoContent hr {
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.tvchicon{color:white;padding-right:3px}
+
+.tvchicon {
+    position: relative;
+    top: 2px;
+    display: inline-block;
+    font-family: 'Glyphicons Halflings';
+    font-style: normal;
+    font-weight: normal;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+#watchedlist-content{
+    margin-left: auto;
+    margin-right: auto;
+    width: 80vw;
+}
+
+#watchedlist-content > div{
+    text-align: left;
+}
+
+canvas.panelemote {
+    max-height: 30px;
+}
+canvas {vertical-align: middle;}
+#favourite-pictures-panel canvas {
+    margin: 5px;
+    max-height: 40px;
+    max-width: 80px;
+    cursor: pointer;
+}
+
+._console:before{
+margin-right: -18px;
+}
+
+#viewers-count{
+    position: absolute;
+    left: 5px;
+}
+
+.panelemote {width: 32px; height: 32px}
+#favourite-pictures-panel img, #smiles-panel img {
+    height: 32px;
+    width: 32px;
+}
+
+.tbot b {color: #e653a5}
+
+.nick-highlight .username, .userlist_item {
+    text-shadow: #343434 1px 0 1px, #343434 0 1px 1px, #070744 0 -1px 1px, #070744 -1px 0 1px;
+}
+
+#messagebuffer .chat-msg-_console .username,.userlist_op._console{color:#009900 !important}
+a[href^="https://cdn.bet"],a[href*="betterttv"]{display:none}
+.glyphicon.glyphicon-step-forward{
+    background: url(https://i.imgur.com/W0g0YFW.png) no-repeat;
+    background-size: contain;
+    width: 20px;
+    height: 16px;
+    text-indent: -9999px;
+    outline: none;
+    background-position-x: center;
+}
+#voteskip[disabled] .glyphicon.glyphicon-step-forward{
+    background: url(https://i.imgur.com/D28U2Xu.png) no-repeat;
+    background-size: contain;
+}
+#voteskip[disabled].not-allowed .glyphicon.glyphicon-step-forward {
+    background: url(https://i.imgur.com/uaYQVwr.png) no-repeat;
+    background-size: contain;
+}
+#togglemotd{color:white}
+
+.neon{
+animation: colorRotate 30s linear 0s infinite;
+}
+
+@keyframes colorRotate {
+  from {
+text-shadow: 1px 0 1px #6666ff,
+0 1px 1px #6666ff, 
+-1px 0 1px #6666ff, 
+0 -1px 1px #6666ff;
+}
+  10% {
+text-shadow: 1px 0 1px #0099ff,
+0 1px 1px #0099ff, 
+-1px 0 1px #0099ff, 
+0 -1px 1px #0099ff;
+  }
+  50% {
+text-shadow: 1px 0 1px #00ff00,
+0 1px 1px #00ff00, 
+-1px 0 1px #00ff00, 
+0 -1px 1px #00ff00;
+  }
+  75% {
+text-shadow: 1px 0 1px #ff3399,
+0 1px 1px #ff3399, 
+-1px 0 1px #ff3399, 
+0 -1px 1px #ff3399;
+  }
+  100% {
+text-shadow: 1px 0 1px #6666ff,
+0 1px 1px #6666ff, 
+-1px 0 1px #6666ff, 
+0 -1px 1px #6666ff;
+  }
+}
+@media (max-width: 992px){#viewers-count {position: absolute;left: 20px;z-index: 1;padding: 5px;background-color: rgba(0,0,0,0.7);border-radius: 10px;}}
+#mediainfoPanelToggle.btn.btn-sm.btn-default {
+    background: url(https://i.imgur.com/3zy7tZm.png) no-repeat;
+   height: 40px;
+    width: 40px;
+    border-radius: 30px;
+    margin-bottom: 10px;
+    text-indent: -9999px;
+    outline: none;
+    border: none;
+    opacity: 0.8;
+    background-size: contain !important;
+}
+#findMoviePanelToggle{
+display:none !important
+}
+
+#userlist .hat:before,
+strong.username.hat:before {
+    position: relative;
+    content: url(https://i.imgur.com/W1jjEI3.png);
+    margin-right: -12px;
+    bottom: 8px;
+   max-width: 10px
+}
+#userlist .hat:before {
+    margin-right: -11px;
+    margin-left: -1px;
+    bottom: 6px;
+}
+
+.shout strong.username.hat:before{
+ content: "";
+padding-right: 12px;
+}
+.snowflake:before{content:'❄️'}
+.userlist_afk .head-67{font-size:0px}.userlist_afk .head-67:after{font-size:12px !important;content:'---Аноним'}
+#userlist{text-wrap:nowrap !important}
+#userlist{word-break: break-all;}
+
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+}
+ 
+input[type='number'],
+input[type="number"]:hover,
+input[type="number"]:focus {
+    appearance: none;
+    -moz-appearance: textfield;
+}
+.current-quality{color:lime !important}
+
+
+
+/* убирает drinkbar */
+#drinkbarwrap {
+    display: none;
+}
+
+/* меняет стиль сообщений консоли */
+.chat-msg-_console .shout {
+	color: #ff6262;
+	font-size: 12pt;
+}
+
+.chat-msg-_console .timestamp { 
+	font-size: 8pt !important;
+}
+
+
+.chat-msg-_console .action { 
+	color: #629863;
+}
+/* Магазин */
+.shop-item{
+    background-color: #19183a;
+    border: 4px solid #79289a;
+    border-style: dashed;
+    text-align: center;
+}
+.shop-item > div{
+background-color: #6d4880;
+border-radius: 15px;
+}
+.shop-item > button{
+    border-radius: 15px;
+}
+.shop-btn.ch-0.success,.shop-btn.ch-1.success,.shop-btn.success{
+background-color: #f7b7ef !important;
+}
+#market_page{background-image:url(https://i.imgur.com/I4VQ7WQ.jpg) !important}
+#shop-top li {
+  text-shadow: 0 0 5px #ffa500, 0 0 15px #ffa500, 0 0 20px #ffa500, 0 0 40px #ffa500;
+    color: #fff6a9;
+  /*font-family: "Sacramento", cursive;*/
+}
+.ingame{padding-right:3px}
+.bettertv-emote[title*="63df4345dc781fe9bd16aee4"],.bettertv-emote[title*="65aac3df3d08cd389abb858b"],.bettertv-emote[title*="6392392291ab7f35abdefd78"],.bettertv-emote[title*="66e98c0e88a03510773a2726"],.bettertv-emote[title*="65189c67fc204fb5a94ca716"],.bettertv-emote[title*="64e5edda88340ccdca449f0b"],.bettertv-emote[title*="64cf984cd7f90f6b7572eb86"],.bettertv-emote[title*="6491e758037935fcea6ae396"],.bettertv-emote[title*="64b7f83c99be8d7f9cdbfe34"],.bettertv-emote[title*="604ce7d3306b602acc59c2b4"],.bettertv-emote[title*="65a55aae88c335c72661c0ce"],.bettertv-emote[title*="6605aaea9f0b78e85622f01b"],.bettertv-emote[title*="63c72769d0724e13a509208d"],.bettertv-emote[title*="661ee8e7b33b37503626d2fb"],.bettertv-emote[title*="66180ae326f4e35d7a20b1c6"],.bettertv-emote[title*="61aa928a002cdeedc21e1592"],.bettertv-emote[title*="65bc2459dd6a95d9fcb1f761"],.bettertv-emote[title*="636f8d9ab9076d0aaebbc61c"],.bettertv-emote[title*="665c38f329364ce391efaeb6"],.bettertv-emote[title*="608ebc5a39b5010444d0a45a"],.bettertv-emote[title*="65ad34bc8ca1e8be03550b4a"],.bettertv-emote[title*="660eee36653fa73974b1d735"],.bettertv-emote[title*="65c27058eb58e412d8b435a9"],.bettertv-emote[title*="65115434e1a04f2c77076bd8"],.bettertv-emote[title*="6237c62a06fd6a9f5be79b98"],.bettertv-emote[title*="650aa515b349fdb543dba00f"],.bettertv-emote[title*="64076a7eccf0dd06e1af6bd9"],.bettertv-emote[title*="5ee26b3bf54be95e2a84b720"],.bettertv-emote[title*="625b67963c6f14b688456e67"],.bettertv-emote[title*="64a870d7c2a236af8d291cf4"],.bettertv-emote[title*="65fb13d2fa7c80c134e3b90e"],.bettertv-emote[title*="6675b5b2768f9c9c5b59723f"],.bettertv-emote[title*="5f32c128afb6965d6e7b738d"],.bettertv-emote[title*="629b633c3c6f14b688497da0"],.bettertv-emote[title*="60e350678ed8b373e421e0fa"],.bettertv-emote[title*="65a55ad388c335c72661c0d9"],.bettertv-emote[title*="6120ee0b76ea4e2b9f787eb4"],.bettertv-emote[title*="620bd34c06fd6a9f5be49e16"],.bettertv-emote[title*="62a4d5616ef7a5f0b7dee783"],.bettertv-emote[title*="62b1fd332bdab2eea6a54123"],.bettertv-emote[title*="60851bde39b5010444d05d6f"],.bettertv-emote[title*="60851bde39b5010444d05d6f"],.bettertv-emote[title*="5e9a851674046462f7670471"],.bettertv-emote[title*="600b64086c75a765d4637b38"],.bettertv-emote[title*="669ed868f7867fd07f86b097"],.bettertv-emote[title*="6366dd759013520589f582da"],.bettertv-emote[title*="6576ebe5c261cb3b63231254"],.bettertv-emote[title*="64c682185f4802d5b15ee706"],.bettertv-emote[title*="639706b491ab7f35abdf554d"],.bettertv-emote[title*="6406169bccf0dd06e1af4f12"],.bettertv-emote[title*="60609b547493072efdeb60b0"],.bettertv-emote[title*="63f9d209f3b60a2fbc9dcde3"],.bettertv-emote[title*="5f0c9c3319a5bd0524ec8c81"],.bettertv-emote[title*="665ccd2adfcd94afa63d04fc"],.bettertv-emote[title*="6543e2f04d8e6d1dc99868fa"],.bettertv-emote[title*="6596a7e944c7191e16c687c1"],.bettertv-emote[title*="66976fdbfe801551b55df3c4"],.bettertv-emote[title*="6511b583e1a04f2c770772b8"],.bettertv-emote[title*="61b9f7b1002cdeedc21f874b"],.bettertv-emote[title*="66cf3d0db2201e7c36c4f76d"],.bettertv-emote[title*="65ba617823a613aa34387910"],.bettertv-emote[title*="65d4ce5115958c7d6687a596"],.bettertv-emote[title*="65b55325daf78592da24482c"],.bettertv-emote[title*="655f68eab6ae3fb0ac4d4de6"],.bettertv-emote[title*="6232380206fd6a9f5be73f5e"],.bettertv-emote[title*="65a7979409945d0f51022224"],.bettertv-emote[title*="65392a923344728879593338"],.bettertv-emote[title*="65d3612e0156d43bfa1ff36f"],.bettertv-emote[title*="60ddb61c8ed8b373e421c19c"],.bettertv-emote[title*="6579904ea26da6437e121105"],.bettertv-emote[title*="65d1b1d48c1dd474513c30ec"],.bettertv-emote[title*="65de1103e7fe2d8dcadff8aa"],.bettertv-emote[title*="6395a7a891ab7f35abdf38f8"],.bettertv-emote[title*="6464f7d437a906f91ded13d5"],.bettertv-emote[title*="63984d8d91ab7f35abdf6cb9"],.bettertv-emote[title*="64cb4edad7f90f6b7572b8af"],.bettertv-emote[title*="6395aed491ab7f35abdf3956"],.bettertv-emote[title*="6241c2793c6f14b68843c543"],.bettertv-emote[title*="62497ece3c6f14b688444be7"],.bettertv-emote[title*="60e7de8f8ed8b373e421fd76"],.bettertv-emote[title*="5e794268d6581c3724c1122b"],.bettertv-emote[title*="6576e7fcc261cb3b6323121b"],.bettertv-emote[title*="65145b2ae1a04f2c77079172"],.bettertv-emote[title*="6562fb5ce22e2f9af68e0849"],.bettertv-emote[title*="6326c4d3ee60425d31b5d2fb"],.bettertv-emote[title*="67c606f9f25ce4ce6c406fb7"],.bettertv-emote[title*="67a86833b242f13d2dbbea50"],.bettertv-emote[title*="67ad0d413abf34c97b7929b5"],.bettertv-emote[title*="612c2823af28e956864ae1c6"],.bettertv-emote[title*="64e7fa7588340ccdca44b691"],.bettertv-emote[title*="66aeb03d72cd768cc30ecc3d"],.bettertv-emote[title*="668172aea4f29cdb045aab02"],.bettertv-emote[title*="5ed24432924aa35e32a6588e"],.bettertv-emote[title*="/67e4896e2aa25dec7cc52977"],.bettertv-emote[title*="67e489ac2aa25dec7cc5297e"],.bettertv-emote[title*="60a2a74167644f1d67e87e7d"],.bettertv-emote[title*="604f312f306b602acc59d456"],.bettertv-emote[title*="668f09516d3a79c0496948f9"],.bettertv-emote[title*="67fafb2aa6e7bfc9f24dc655"]{display:none}
+
+/*капсеры и спамеры*/
+.chat-msg-SPRUTEN,
+.chat-msg-alf,
+.chat-msg-Zalupa_Kentavra,
+.chat-msg-pier_da_chello,
+#messagebuffer div[class*="Krat"],
+.chat-msg-Zalupa_Kentavra,
+.chat-msg-superduper,
+.chat-msg-melkash
+{text-transform: lowercase}
+.chat-msg-melkash > span:last-of-type span:nth-child(n+2) > img ,
+.chat-msg-melkash > span:last-of-type span:nth-last-child(n+2) > img ,
+.chat-msg-melkash > span:last-of-type img:nth-last-child(n+2),
+.chat-msg-melkash > span:last-of-type img:nth-child(n+2),
+.chat-msg-pier_da_chello > span:last-of-type span:nth-child(n+2) > img ,
+.chat-msg-pier_da_chello > span:last-of-type span:nth-last-child(n+2) > img ,
+.chat-msg-pier_da_chello > span:last-of-type img:nth-last-child(n+2),
+.chat-msg-pier_da_chello > span:last-of-type img:nth-child(n+2) {
+    max-height: 30px !important; 
+}
+
+video::-webkit-media-text-track-container {
+    bottom: 1% !important; /* Опускает субтитры ниже */
+}
+
+::cue {
+    position: absolute;
+    bottom: 1%; /* Настройка высоты субтитров */
+    background: rgba(0, 0, 0, 0.6); /* Затемнение для читабельности */
+    padding: 5px;
+}
+
+.poll-notify{
+    font-size: 12pt;
+}
+img[src*="WDnNnw9"]{filter:blur(3px)}
+#hat-help-wrap{max-height:80vh;overflow-y:auto}
+
+#shop-top:after {
+    background-image: url(https://i.imgur.com/zJuHhn9.png) !important;
+}
+
+#shop-hats:after {
+    background-image: url(https://i.imgur.com/YwC6Y7r.png) !important;
+}
+
+.shop-item {
+    border: 4px solid #9a6628 !important;
+}
+.shop-item > div {
+    background-color: #471a11 !important;
+}
+
+.shop-btn.ch-0.success, .shop-btn.ch-1.success, .shop-btn.success {
+    background-color: #f2432e !important;
+}
+
+#shop-top div{z-index:2!important}
+
+/*winter*/
+/*#market_page {
+    background-image: url(https://i.ibb.co/bv1Cbs5/shop-winter.jpg) !important;
+}
+
+.shop-item {
+    border: 4px solid #28639a !important;
+}
+
+
+.shop-item > div {
+    background-color: #0b0b0b !important;
+}
+
+#shop-0:after {
+    background-image: url(https://i.ibb.co/sy6KYBs/wpromoshop.png)!important;
+}
+#shop-2:after {
+    background-image: url(https://i.ibb.co/kXMbMSG/casshop.png)!important;
+    background-position-x: -38px !important;
+}*/
+
+/*summer sh*/
+/*.shop-item {
+    border: 4px solid #289a65 !important;
+}
+.shop-item > div {
+    background-color: #114747 !important;
+}
+#market_page {
+    background-image: url(https://i.imgur.com/higAeYV.jpeg) !important;
+}
+@media (min-width: 992px){
+#shop-0:after {
+background-image: url(https://i.imgur.com/sRztsIX.png) !important;
+background-position-y: 0px !important;
+background-position-x: -32px !important;
+top: 149px !important;
+height: calc(100vh - 150px) !important;
+}
+#shop-top:after {
+    background-image: url(https://i.imgur.com/voFTCNB.png) !important;
+background-position-y: 0px!important;
+left: 0px!important;
+ top: 26vh !important;
+width: 100vw !important;
+height: calc(100vh - 20vh) !important;
+}
+
+#shop-2:after {
+background-image: url(https://i.imgur.com/V1ALLGr.png) !important;
+background-position-y: 100px !important;
+background-position-x: 0px !important;
+left: -12px !important;
+top: 183px !important;
+}
+#shop-1:after {
+background-image: url(https://i.imgur.com/NzO2gRY.png) !important;
+    background-position-y: 2px !important;
+    background-position-x: -35px !important;
+    left: -71px !important;
+    top: 20vh !important;
+    height: calc(100vh - 20vh) !important;
+}
+#shop-hats:after {
+    background-image: url(https://i.imgur.com/HHzCo7x.png) !important;
+    top: 90px !important;
+    height: calc(100vh - 90px) !important;
+}
+#shop-inv:after {
+    background-image: url(https://i.imgur.com/RrDfzWh.png) !important;
+    background-position-y: 0px !important;
+    left: -100px !important;
+    top: 200px !important;
+    height: calc(100vh - 200px) !important;
+}
+}*/
+
+#shop-0:after {
+    background-image: url(https://i.imgur.com/RXqNMbo.png) !important;
+    background-position-y: 85px !important;
+    background-position-x: -68px !important;
+}
+#shop-1:after {
+    background-image: url(https://i.imgur.com/wKouwRW.png) !important;
+}
+#shop-2:after {
+    background-image: url(https://i.imgur.com/v9yz19l.png) !important;
+}
+
+/*hw*/
+
+/*#shop-hats:after {
+    background-image: url(https://i.imgur.com/XIRgkiJ.png) !important;
+}
+#market_page {
+    background-image: url(https://i.imgur.com/HX7o03F.jpeg) !important;
+}*/
+
+/*#market_page {
+    background-image: url(https://tv.2ch.su/img/shop/ny2025.gif) !important;
+}
+
+.shop-item {
+    border: 4px solid #28639a !important;
+}
+
+
+.shop-item > div {
+    background-color: #0b0b0b !important;
+}
+
+#shop-0:after {
+    background-image: url(https://i.imgur.com/Aq1WfaT.png)!important;
+}
+#shop-hats:after {
+background-image: url(https://i.imgur.com/zBmNgXS.png)!important;
+left: 32px !important;
+background-position-x: 0px !important;
+height: calc(100vh - 52px);
+}
+#shop-inv:after {
+    background-image: url(https://i.imgur.com/k3GOILd.png) !important;
+    background-position-y: 0px !important;
+    left: 0px !important;
+    top: 100px !important;
+    height: calc(100vh - 100px) !important;
+}
+#shop-top:after {
+    background-image: url(https://i.imgur.com/IKOUXIy.png)!important;
+    background-position-y: 52px;
+    background-position-x: 0px !important;
+}
+#shop-1:after {
+    background-image: url(https://i.imgur.com/R78jRNX.png)!important;
+    background-position-x: 0px !important;
+}
+#shop-2:after {
+    background-image: url(https://i.imgur.com/oVYWD2X.png)!important;
+    background-position-x: 0px !important;
+}
+.market_nav {
+    z-index: 3!important;
+}
+#shop-0:after,
+#shop-hats:after,
+#shop-inv:after,
+#shop-top:after,
+#shop-1:after,
+#shop-2:after{
+height: calc(100vh - 52px)!important;
+left:0px;
+}*/

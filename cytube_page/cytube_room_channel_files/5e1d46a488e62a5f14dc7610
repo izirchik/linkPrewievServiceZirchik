@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-mantine-color-scheme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta
+      name="description"
+      content="BetterTTV is a free browser extension that adds emotes, an emote menu and chat features to Twitch and YouTube." />
+    <title>BetterTTV</title>
+    <!-- Mantine sets the colour scheme attribute and the surface tokens (src/theme/css-variables.ts)
+         only once React mounts, so the attribute is set up front and the window is painted the
+         dark page colour, --mantine-color-body-secondary -->
+    <style>html{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;background-color:#141414}</style>
+    <script type="module" crossorigin src="/assets/index-DLkrl5FN.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-sySUN5R7.js">
+    <link rel="modulepreload" crossorigin href="/assets/react-dom-p5-f7VGD.js">
+    <link rel="modulepreload" crossorigin href="/assets/Box-Xr91pqFD.js">
+    <link rel="modulepreload" crossorigin href="/assets/subscription-7ruhfEW7.js">
+    <link rel="modulepreload" crossorigin href="/assets/query-keys-BxMq4rxp.js">
+    <link rel="modulepreload" crossorigin href="/assets/use-dev-fixtures-CyahRnpR.js">
+    <link rel="modulepreload" crossorigin href="/assets/use-id-ndsEZ7l0.js">
+    <link rel="modulepreload" crossorigin href="/assets/Loader-Dz8VYha1.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-retjbcaS.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
