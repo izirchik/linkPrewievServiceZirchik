@@ -63,7 +63,7 @@ curl --get "http://localhost:3002/api/parse" \
 
 Проект включает браузерный модуль `public/javascripts/linkPreviewFrontendModule.js`, который отслеживает сообщения в `#messagebuffer`, запрашивает API и вставляет карточки предпросмотра непосредственно в сообщения чата комнаты CyTube.
 
-Подробно: [руководство по фронтенд-модулю CyTube](docs/cytube-frontend-module.md).
+Подробно: [руководство по фронтенд-модулю CyTube](docs/cytube-frontend-module.md). Для изучения целевой разметки чата есть [сохранённый снимок комнаты](cytube_page/cytube_room_channel.html) и папка локальных ресурсов `cytube_page/cytube_room_channel_files/`.
 
 ## Конфигурация
 
@@ -95,6 +95,7 @@ curl --get "http://localhost:3002/api/parse" \
 - `public/javascripts/` — браузерный модуль интеграции с CyTube.
 - `public/stylesheets/` — CSS тестовой страницы API.
 - `views/` — тестовая HTML-страница API.
+- `cytube_page/` — сохранённая браузером страница комнаты CyTube и локальные ресурсы для изучения DOM чата; это тестовый fixture, не runtime-код.
 
 ## Документация
 

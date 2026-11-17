@@ -33,11 +33,14 @@
 │   │   └── linkPreviewFrontendModule.js
 │   └── stylesheets/
 │       └── style.css
-└── views/
-    └── index.html
+├── views/
+│   └── index.html
+└── cytube_page/
+    ├── cytube_room_channel.html
+    └── cytube_room_channel_files/
 ```
 
-Каталоги `.idea` и файлы IDE не являются частью runtime-архитектуры.
+Каталоги `.idea` и файлы IDE не являются частью runtime-архитектуры. Каталог `cytube_page/` — сохранённый браузером тестовый fixture комнаты CyTube с HTML-снимком и локальными ресурсами; он не участвует в запуске Express-приложения.
 
 ## Слои приложения
 

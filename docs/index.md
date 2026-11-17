@@ -7,6 +7,7 @@
 - [Обзор проекта](overview.md)
 - [Архитектура и модули](architecture.md)
 - [Фронтенд-модуль для CyTube](cytube-frontend-module.md)
+- [Сохранённая тестовая страница комнаты CyTube](../cytube_page/cytube_room_channel.html) — DOM-ориентир для интеграции
 - [Поток обработки запроса](request-flow.md)
 - [HTTP API](api.md)
 - [Конфигурация](configuration.md)
