@@ -5,11 +5,29 @@
 
 
 
-    const API_BASE = 'https://linkprewievservice-zirchik.onrender.com/api/parse?url=';
+    const API_ORIGIN = 'https://linkprewievservice-zirchik.onrender.com';
+    const API_BASE = `${API_ORIGIN}/api/parse?url=`;
+    const STYLE_URL = `${API_ORIGIN}/stylesheets/linkPreviewCardStyle.css`;
     const linkRegex = /(https?:\/\/[^\s]+)/i;
     const cache = new Map();
     const DESC_COLLAPSED_LIMIT = 200;
     const DESC_EXPANDED_LIMIT = 1000;
+
+    // === STYLE LOADER ===
+    function loadStyles() {
+        const STYLE_ID = 'link-preview-card-style';
+        if (document.getElementById(STYLE_ID) || document.querySelector(`link[href*="linkPreviewCardStyle.css"]`)) {
+            return;
+        }
+
+        const link = document.createElement('link');
+        link.id = STYLE_ID;
+        link.rel = 'stylesheet';
+        link.type = 'text/css';
+        link.href = STYLE_URL;
+        (document.head || document.documentElement).appendChild(link);
+        debug('info', '🎨 Stylesheet requested:', STYLE_URL);
+    }
 
     // === DEBUG SYSTEM ===
     const DEBUG_LEVELS = ['error', 'warn', 'info', 'verbose'];
@@ -141,43 +159,23 @@
 
         const card = document.createElement('div');
         card.className = 'link-preview';
-        card.style.cssText = `
-        margin: 4px 0 6px 0;
-        border: 1px solid #333;
-        border-radius: 6px;
-        overflow: hidden;
-        max-width: 400px;
-        background: #111;
-        color: #ddd;
-        font-size: 13px;
-        opacity: 0;
-        transition: opacity 0.3s ease;
-    `;
 
         if (meta.image) {
             const img = document.createElement('img');
+            img.className = 'link-preview-image';
             img.src = meta.image;
             img.alt = meta.title || '';
-            img.style.maxWidth = '100%';
-            img.style.maxHeight = '250px';
-            img.style.objectFit = 'contain';
-            img.style.display  = 'block';
-            img.style.margin = '0 auto';
             card.appendChild(img);
         } else {
             debug('warn', '⚠ meta.image missing');
         }
 
         const body = document.createElement('div');
-        body.style.padding = '6px';
-        body.style.flex = '1';
-        body.style.alignContent = 'space-around';
-        body.style.paddingLeft = "1em";
+        body.className = 'link-preview-body';
 
         const title = document.createElement('div');
+        title.className = 'link-preview-title';
         title.textContent = meta.title || '[No title]';
-        title.style.fontWeight = 'bold';
-        title.style.marginBottom = '2px';
         body.appendChild(title);
 
         let toggleBtn = null;
@@ -185,9 +183,6 @@
             const rawDesc = String(meta.description).trim();
             const desc = document.createElement('div');
             desc.className = 'link-preview-description';
-            desc.style.fontSize = '12px';
-            desc.style.opacity = '0.8';
-            desc.style.wordBreak = 'break-word';
 
             if (rawDesc.length > DESC_COLLAPSED_LIMIT) {
                 const collapsedText = rawDesc.slice(0, DESC_COLLAPSED_LIMIT) + '...';
@@ -205,38 +200,10 @@
                 toggleBtn.setAttribute('tabindex', '0');
                 toggleBtn.title = 'Развернуть описание';
                 toggleBtn.setAttribute('aria-label', 'Развернуть описание');
-                toggleBtn.style.cssText = `
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    padding: 4px 0;
-                    background: rgba(255, 255, 255, 0.05);
-                    border-top: 1px solid #2a2a2a;
-                    color: #888;
-                    cursor: pointer;
-                    user-select: none;
-                    transition: background 0.2s ease, color 0.2s ease;
-                `;
-
-                toggleBtn.addEventListener('mouseenter', () => {
-                    toggleBtn.style.background = 'rgba(255, 255, 255, 0.1)';
-                    toggleBtn.style.color = '#ccc';
-                });
-                toggleBtn.addEventListener('mouseleave', () => {
-                    toggleBtn.style.background = 'rgba(255, 255, 255, 0.05)';
-                    toggleBtn.style.color = '#888';
-                });
 
                 const arrow = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-                arrow.setAttribute('width', '14');
-                arrow.setAttribute('height', '14');
+                arrow.setAttribute('class', 'link-preview-arrow');
                 arrow.setAttribute('viewBox', '0 0 24 24');
-                arrow.setAttribute('fill', 'none');
-                arrow.setAttribute('stroke', 'currentColor');
-                arrow.setAttribute('stroke-width', '2.5');
-                arrow.setAttribute('stroke-linecap', 'round');
-                arrow.setAttribute('stroke-linejoin', 'round');
-                arrow.style.cssText = 'transition: transform 0.25s ease; pointer-events: none; display: block;';
 
                 const polyline = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
                 polyline.setAttribute('points', '6 9 12 15 18 9');
@@ -247,7 +214,7 @@
                     if (e) e.stopPropagation();
                     isExpanded = !isExpanded;
                     desc.textContent = isExpanded ? expandedText : collapsedText;
-                    arrow.style.transform = isExpanded ? 'rotate(180deg)' : 'rotate(0deg)';
+                    toggleBtn.classList.toggle('expanded', isExpanded);
                     toggleBtn.title = isExpanded ? 'Свернуть описание' : 'Развернуть описание';
                     toggleBtn.setAttribute('aria-label', isExpanded ? 'Свернуть описание' : 'Развернуть описание');
                 };
@@ -284,13 +251,14 @@
         }
 
         requestAnimationFrame(() => {
-            card.style.opacity = '1';
+            card.classList.add('link-preview-visible');
         });
 
         debug('info', `✅ Preview card inserted successfully into ${msgElem}`);
     }
 
     // === 5. Init ===
+    loadStyles();
     const msgBuffer = document.getElementById('messagebuffer');
     if (msgBuffer) {
         observer.observe(msgBuffer, { childList: true });
