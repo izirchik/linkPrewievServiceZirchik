@@ -5,7 +5,7 @@
 
 
 
-    const API_BASE = 'https://linkprewievapi-r24t.onrender.com/api/parse?url=';
+    const API_BASE = 'https://linkprewievservice-zirchik.onrender.com/api/parse?url=';
     const linkRegex = /(https?:\/\/[^\s]+)/i;
     const cache = new Map();
     const DESC_COLLAPSED_LIMIT = 200;
