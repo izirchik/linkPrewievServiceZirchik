@@ -8,6 +8,8 @@
     const API_BASE = 'https://linkprewievapi-r24t.onrender.com/api/parse?url=';
     const linkRegex = /(https?:\/\/[^\s]+)/i;
     const cache = new Map();
+    const DESC_COLLAPSED_LIMIT = 200;
+    const DESC_EXPANDED_LIMIT = 1000;
 
     // === DEBUG SYSTEM ===
     const DEBUG_LEVELS = ['error', 'warn', 'info', 'verbose'];
@@ -178,17 +180,97 @@
         title.style.marginBottom = '2px';
         body.appendChild(title);
 
+        let toggleBtn = null;
         if (meta.description) {
+            const rawDesc = String(meta.description).trim();
             const desc = document.createElement('div');
-            desc.textContent = meta.description;
+            desc.className = 'link-preview-description';
             desc.style.fontSize = '12px';
             desc.style.opacity = '0.8';
-            body.appendChild(desc);
+            desc.style.wordBreak = 'break-word';
+
+            if (rawDesc.length > DESC_COLLAPSED_LIMIT) {
+                const collapsedText = rawDesc.slice(0, DESC_COLLAPSED_LIMIT) + '...';
+                const expandedText = rawDesc.length > DESC_EXPANDED_LIMIT
+                    ? rawDesc.slice(0, DESC_EXPANDED_LIMIT) + '...'
+                    : rawDesc;
+
+                let isExpanded = false;
+                desc.textContent = collapsedText;
+                body.appendChild(desc);
+
+                toggleBtn = document.createElement('div');
+                toggleBtn.className = 'link-preview-toggle';
+                toggleBtn.setAttribute('role', 'button');
+                toggleBtn.setAttribute('tabindex', '0');
+                toggleBtn.title = 'Развернуть описание';
+                toggleBtn.setAttribute('aria-label', 'Развернуть описание');
+                toggleBtn.style.cssText = `
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 4px 0;
+                    background: rgba(255, 255, 255, 0.05);
+                    border-top: 1px solid #2a2a2a;
+                    color: #888;
+                    cursor: pointer;
+                    user-select: none;
+                    transition: background 0.2s ease, color 0.2s ease;
+                `;
+
+                toggleBtn.addEventListener('mouseenter', () => {
+                    toggleBtn.style.background = 'rgba(255, 255, 255, 0.1)';
+                    toggleBtn.style.color = '#ccc';
+                });
+                toggleBtn.addEventListener('mouseleave', () => {
+                    toggleBtn.style.background = 'rgba(255, 255, 255, 0.05)';
+                    toggleBtn.style.color = '#888';
+                });
+
+                const arrow = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                arrow.setAttribute('width', '14');
+                arrow.setAttribute('height', '14');
+                arrow.setAttribute('viewBox', '0 0 24 24');
+                arrow.setAttribute('fill', 'none');
+                arrow.setAttribute('stroke', 'currentColor');
+                arrow.setAttribute('stroke-width', '2.5');
+                arrow.setAttribute('stroke-linecap', 'round');
+                arrow.setAttribute('stroke-linejoin', 'round');
+                arrow.style.cssText = 'transition: transform 0.25s ease; pointer-events: none; display: block;';
+
+                const polyline = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+                polyline.setAttribute('points', '6 9 12 15 18 9');
+                arrow.appendChild(polyline);
+                toggleBtn.appendChild(arrow);
+
+                const toggleExpand = (e) => {
+                    if (e) e.stopPropagation();
+                    isExpanded = !isExpanded;
+                    desc.textContent = isExpanded ? expandedText : collapsedText;
+                    arrow.style.transform = isExpanded ? 'rotate(180deg)' : 'rotate(0deg)';
+                    toggleBtn.title = isExpanded ? 'Свернуть описание' : 'Развернуть описание';
+                    toggleBtn.setAttribute('aria-label', isExpanded ? 'Свернуть описание' : 'Развернуть описание');
+                };
+
+                toggleBtn.addEventListener('click', toggleExpand);
+                toggleBtn.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        toggleExpand(e);
+                    }
+                });
+            } else {
+                desc.textContent = rawDesc;
+                body.appendChild(desc);
+            }
         } else {
             debug('warn', '⚠ meta.description missing');
         }
 
         card.appendChild(body);
+        if (toggleBtn) {
+            card.appendChild(toggleBtn);
+        }
         msgElem.appendChild(card);
 
         // Если пользователь был внизу чата - немного прокручиваем вниз

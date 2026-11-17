@@ -62,7 +62,7 @@ export async function parseUrl(url) {
         const preview = {
             url,
             title: onlyPoster ? "" : truncate(metadata.title, 100),
-            description: onlyPoster ? "" : truncate(metadata.description, 200),
+            description: onlyPoster ? "" : truncate(metadata.description, 1000),
             image,
         };
 
