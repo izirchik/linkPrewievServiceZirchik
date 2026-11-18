@@ -164,6 +164,7 @@
             const wrapper = document.createElement('div');
             wrapper.className = 'link-preview-image-wrapper';
 
+
             const imgBlur = document.createElement('img');
             imgBlur.className = 'link-preview-image-blur';
             imgBlur.src = meta.image;
