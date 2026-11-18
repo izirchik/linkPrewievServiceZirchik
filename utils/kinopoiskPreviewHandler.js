@@ -65,11 +65,13 @@ export async function fetchKinopoiskPreview(url, options = {}) {
             return null;
         }
 
+        const image = data.posterUrlPreview || data.posterUrl || null;
         const preview = {
             url,
             title: data.nameRu || data.nameOriginal || "Фильм Кинопоиска",
             description: data.shortDescription || data.description || "",
-            image: data.posterUrlPreview || data.posterUrl || null,
+            image,
+            imageType: image ? "poster" : null,
         };
 
         appLog.debug(`🎬 Kinopoisk preview готов: ${preview.title}`);

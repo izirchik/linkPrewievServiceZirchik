@@ -39,6 +39,7 @@ export async function fetchYoutubePreview(url) {
             title: truncate(ytMeta.title, 100),
             description: truncate(ytMeta.description, 1000),
             image: ytMeta.image,
+            imageType: ytMeta.image ? "poster" : null,
             channel: ytMeta.channelTitle,
             duration: ytMeta.duration,
             views: ytMeta.viewCount,

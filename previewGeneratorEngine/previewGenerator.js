@@ -56,14 +56,15 @@ export async function parseUrl(url) {
         debug(`🟡 [DEBUG] Metadata.description (raw):`, metadata?.description);
 
         // 3️⃣ Подбираем изображение
-        const image = await getImage(html, url, metadata, rules);
-        const onlyPoster = rules.onlyPoster
+        const imageResult = await getImage(html, url, metadata, rules);
+        const onlyPoster = rules.onlyPoster;
         // 4️⃣ Собираем финальный объект
         const preview = {
             url,
             title: onlyPoster ? "" : truncate(metadata.title, 100),
             description: onlyPoster ? "" : truncate(metadata.description, 1000),
-            image,
+            image: imageResult?.url || null,
+            imageType: imageResult?.type || null,
         };
 
         debug("🏁 Pipeline complete:", preview);

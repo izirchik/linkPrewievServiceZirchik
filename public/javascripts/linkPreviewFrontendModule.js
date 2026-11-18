@@ -160,10 +160,15 @@
         const card = document.createElement('div');
         card.className = 'link-preview';
 
-        if (meta.image) {
+        const imageType = meta.imageType || (
+            meta.image ? (
+                /(\.ico|\/favicon)/i.test(meta.image) ? 'favicon' : 'poster'
+            ) : null
+        );
+
+        if (meta.image && imageType === 'poster') {
             const wrapper = document.createElement('div');
             wrapper.className = 'link-preview-image-wrapper';
-
 
             const imgBlur = document.createElement('img');
             imgBlur.className = 'link-preview-image-blur';
@@ -179,17 +184,51 @@
             wrapper.appendChild(img);
 
             card.appendChild(wrapper);
-        } else {
+        } else if (!meta.image) {
             debug('warn', '⚠ meta.image missing');
         }
 
         const body = document.createElement('div');
         body.className = 'link-preview-body';
 
+        let contentContainer = body;
+
+        // Если это логотип — создаем боковую мини-аватарку (40x40)
+        if (meta.image && imageType === 'logo') {
+            body.classList.add('has-logo');
+
+            const logoWrapper = document.createElement('div');
+            logoWrapper.className = 'link-preview-logo-wrapper';
+
+            const logoImg = document.createElement('img');
+            logoImg.className = 'link-preview-logo';
+            logoImg.src = meta.image;
+            logoImg.alt = '';
+            logoWrapper.appendChild(logoImg);
+            body.appendChild(logoWrapper);
+
+            contentContainer = document.createElement('div');
+            contentContainer.className = 'link-preview-content';
+            body.appendChild(contentContainer);
+        }
+
         const title = document.createElement('div');
         title.className = 'link-preview-title';
-        title.textContent = meta.title || '[No title]';
-        body.appendChild(title);
+
+        // Если это favicon — встраиваем инлайн перед заголовком
+        if (meta.image && imageType === 'favicon') {
+            const favImg = document.createElement('img');
+            favImg.className = 'link-preview-favicon';
+            favImg.src = meta.image;
+            favImg.alt = '';
+            favImg.setAttribute('aria-hidden', 'true');
+            title.appendChild(favImg);
+        }
+
+        const titleText = document.createElement('span');
+        titleText.textContent = meta.title || '[No title]';
+        title.appendChild(titleText);
+        contentContainer.appendChild(title);
 
         let toggleBtn = null;
         if (meta.description) {
@@ -205,7 +244,7 @@
 
                 let isExpanded = false;
                 desc.textContent = collapsedText;
-                body.appendChild(desc);
+                contentContainer.appendChild(desc);
 
                 toggleBtn = document.createElement('div');
                 toggleBtn.className = 'link-preview-toggle';
@@ -241,7 +280,7 @@
                 });
             } else {
                 desc.textContent = rawDesc;
-                body.appendChild(desc);
+                contentContainer.appendChild(desc);
             }
         } else {
             debug('warn', '⚠ meta.description missing');

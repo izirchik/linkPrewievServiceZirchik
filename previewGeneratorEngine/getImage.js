@@ -36,7 +36,7 @@ export async function getImage(html, url, metadata = {}, rules = {}) {
     if (posterAllowed && metadata.image) {
         const imageUrl = metadata.image;
         debug(`✅ Using poster image (metadata.image): ${imageUrl}`);
-        return imageUrl;
+        return { url: imageUrl, type: "poster" };
     }
 
     // 🧩 2. Переходим к поиску логотипов
@@ -93,20 +93,26 @@ export async function getImage(html, url, metadata = {}, rules = {}) {
     candidates = [...new Set(candidates)];
 
     if (candidates.length > 0) {
-        const bestLogo = selectBestCandidate(candidates);
-        debug(`🎯 Selected best logo: ${bestLogo}`);
-        return bestLogo;
+        const bestCandidate = selectBestCandidate(candidates);
+        debug(`🎯 Selected best candidate: ${bestCandidate}`);
+
+        // Разделяем: если это .ico или явный micro-favicon -> 'favicon', иначе -> 'logo'
+        const lower = bestCandidate.toLowerCase();
+        const isFavicon = lower.includes(".ico") || /favicon(-\d+x\d+)?\.(png|ico)/i.test(lower);
+        const type = isFavicon ? "favicon" : "logo";
+
+        return { url: bestCandidate, type };
     }
 
     // 🧩 3. Fallback: favicon.ico
     const faviconUrl = `https://${new URL(url).hostname}/favicon.ico`;
     if (await faviconExists(faviconUrl)) {
         debug(`🪞 Using favicon fallback: ${faviconUrl}`);
-        return faviconUrl;
+        return { url: faviconUrl, type: "favicon" };
     }
 
     debug(`⚠️ No suitable image found for ${url}`);
-    return null;
+    return { url: null, type: null };
 }
 
 /* --------------------- helpers --------------------- */
