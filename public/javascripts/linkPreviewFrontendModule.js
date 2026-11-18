@@ -161,11 +161,23 @@
         card.className = 'link-preview';
 
         if (meta.image) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'link-preview-image-wrapper';
+
+            const imgBlur = document.createElement('img');
+            imgBlur.className = 'link-preview-image-blur';
+            imgBlur.src = meta.image;
+            imgBlur.alt = '';
+            imgBlur.setAttribute('aria-hidden', 'true');
+            wrapper.appendChild(imgBlur);
+
             const img = document.createElement('img');
             img.className = 'link-preview-image';
             img.src = meta.image;
             img.alt = meta.title || '';
-            card.appendChild(img);
+            wrapper.appendChild(img);
+
+            card.appendChild(wrapper);
         } else {
             debug('warn', '⚠ meta.image missing');
         }
