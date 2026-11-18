@@ -57,7 +57,7 @@ export async function parseMetadata(html, url) {
             $("p").each((_, el) => {
                 const text = $(el).text().trim();
                 if (text && text.length > 60) {
-                    paragraphText = text.replace(/\s+/g, " ").slice(0, 400);
+                    paragraphText = text.replace(/\s+/g, " ").slice(0, 1000);
                     return false; // break
                 }
             });
