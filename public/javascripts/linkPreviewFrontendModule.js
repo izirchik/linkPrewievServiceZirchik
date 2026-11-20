@@ -91,7 +91,7 @@
 
         if (cache.has(url)) {
             debug('info', `💾 Using cache for ${url}`);
-            addLinkPreviewToChat(msgElem, cache.get(url));
+            addLinkPreviewToChat(msgElem, cache.get(url), url);
             return;
         }
 
@@ -124,7 +124,7 @@
             cache.set(url, meta);
             debug('info', `💾 Cached (${cache.size} entries)`);
 
-            addLinkPreviewToChat(msgElem, meta);
+            addLinkPreviewToChat(msgElem, meta, url);
 
         } catch (err) {
             debug('error', '💥 Error during fetch/parse:', err);
@@ -135,7 +135,7 @@
     }
 
     // === 4. Create preview card ===
-    function addLinkPreviewToChat(msgElem, meta) {
+    function addLinkPreviewToChat(msgElem, meta, url) {
         if (!msgElem) {
             debug('warn', '⚠ msgElem missing, skipping card insert');
             return;
@@ -160,6 +160,13 @@
         const card = document.createElement('div');
         card.className = 'link-preview';
 
+        // Main card content is a single link; the description toggle stays outside it.
+        const cardLink = document.createElement('a');
+        cardLink.className = 'link-preview-link';
+        cardLink.href = url;
+        cardLink.target = '_blank';
+        cardLink.rel = 'noopener noreferrer';
+
         const imageType = meta.imageType || (
             meta.image ? (
                 /(\.ico|\/favicon)/i.test(meta.image) ? 'favicon' : 'poster'
@@ -183,7 +190,7 @@
             img.alt = meta.title || '';
             wrapper.appendChild(img);
 
-            card.appendChild(wrapper);
+            cardLink.appendChild(wrapper);
         } else if (!meta.image) {
             debug('warn', '⚠ meta.image missing');
         }
@@ -286,7 +293,8 @@
             debug('warn', '⚠ meta.description missing');
         }
 
-        card.appendChild(body);
+        cardLink.appendChild(body);
+        card.appendChild(cardLink);
         if (toggleBtn) {
             card.appendChild(toggleBtn);
         }
