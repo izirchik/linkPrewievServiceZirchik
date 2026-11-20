@@ -1,3 +1,22 @@
+/* Clickable content area */
+.link-preview-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.link-preview-link:hover,
+.link-preview-link:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+.link-preview-link:focus-visible {
+    outline: 2px solid #6b9eff;
+    outline-offset: -2px;
+}
+
 /* Card container */
 .link-preview {
     margin: 4px 0 6px 0;
